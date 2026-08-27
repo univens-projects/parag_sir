@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parag Pannase & Associates — Kernel Wealth System — Confident Accessible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --surface:#ffffff; --surface-dim:#f8f9f8; --surface-bright:#ffffff;
+  --surface-lowest:#ffffff; --surface-low:#f7f8f7; --surface-c:#f0f2f1; --surface-high:#e3e8e7; --surface-highest:#d1d8d6;
+  --on-surface:#0a1412; --on-variant:#2f3e3c;
+  --inverse-surface:#071c19; --inverse-on:#e8eeed;
+  --outline:#8a9e9a; --outline-variant:#cbd5d1;
+  --primary:#0e3d38; --on-primary:#ffffff; --primary-container:#08211e; --inverse-primary:#7dd4c8;
+  --secondary:#0a2e29; --on-secondary:#ffffff; --secondary-container:#071a17; --on-secondary-container:#c9e8e5;
+  --tertiary:#7a3f00; --on-tertiary:#ffffff; --tertiary-container:#f5d9b0; --on-tertiary-container:#2b1a00;
+  --error:#8a1c16;
+  --r-sm:2px; --r:6px; --r-md:8px; --r-lg:8px; --r-xl:12px; --r-full:9999px;
+  --space-xs:4px; --space-sm:12px; --space-md:24px; --space-lg:40px; --space-xl:64px; --gutter:24px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.08), 0 1px 3px rgba(0,0,0,.06);
+  --shadow-md:0 4px 8px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.06);
+  --shadow-lg:0 8px 16px rgba(0,0,0,.10), 0 4px 8px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:72px}
+body{margin:0; background:var(--surface); color:var(--on-surface); font-family: 'Plus Jakarta Sans', Inter, Gilroy, system-ui, sans-serif; font-size:16px; line-height:24px; -webkit-font-smoothing:antialiased}
+a{color:inherit; text-decoration:none}
+.container{max-width:1232px; margin:0 auto; padding:0 24px}
+@media(max-width:768px){.container{padding:0 16px}}
+.display{font-family: 'Instrument Serif', Kepler, Georgia, serif; font-size:64px; font-weight:600; line-height:68px; letter-spacing:-0.03em}
+@media(max-width:900px){.display{font-size:40px; line-height:42px}}
+.headline-lg{font-family:'Instrument Serif', Kepler, Georgia, serif; font-size:40px; font-weight:600; line-height:44px; letter-spacing:-0.02em}
+.headline-md{font-family:'Instrument Serif', Kepler, Georgia, serif; font-size:28px; font-weight:600; line-height:32px; letter-spacing:-0.01em}
+.title-lg{font-family:'Plus Jakarta Sans', Gilroy, sans-serif; font-size:20px; font-weight:600; line-height:28px; letter-spacing:.01em}
+.body-lg{font-family:'Plus Jakarta Sans', Gilroy, sans-serif; font-size:18px; font-weight:400; line-height:28px}
+.body-md{font-family:'Plus Jakarta Sans', Gilroy, sans-serif; font-size:16px; font-weight:400; line-height:24px}
+.label-md{font-family:'Plus Jakarta Sans', Gilroy, sans-serif; font-size:14px; font-weight:600; line-height:20px; letter-spacing:.01em}
+.label-sm{font-family:'Plus Jakarta Sans', Gilroy, sans-serif; font-size:12px; font-weight:600; line-height:16px; letter-spacing:.05em; text-transform:uppercase}
+.muted{color:var(--on-variant)}
+.tertiary-dot{width:32px; height:2px; background:var(--tertiary); display:inline-block; vertical-align:middle; margin-right:8px}
+/* Buttons — Kernel 48px, 16px radius */
+.btn{height:48px; padding:12px 32px; border-radius:var(--r-lg); font-size:14px; font-weight:600; letter-spacing:.01em; display:inline-flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; border:none; transition:background-color 200ms ease-out, box-shadow 200ms, transform 200ms; white-space:nowrap}
+.btn-primary{background:var(--primary); color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-container)}
+.btn-primary:active{background:var(--inverse-primary); color:var(--on-surface)}
+.btn-secondary{background:var(--secondary-container); color:var(--on-secondary-container)}
+.btn-secondary:hover{background:var(--secondary)}
+.btn-ghost{background:transparent; color:var(--primary); border:1px solid var(--outline)}
+.btn-ghost:hover{background:var(--surface-high)}
+.card{background:var(--surface-bright); border:1px solid var(--outline-variant); border-radius:var(--r-lg); padding:24px; box-shadow:var(--shadow-sm); transition:box-shadow 200ms ease-out, transform 200ms, border-color 200ms}
+.card:hover{box-shadow:var(--shadow-md); transform:translateY(-1px); border-color:var(--outline)}
+.input{width:100%; height:48px; padding:12px 24px; background:var(--surface-low); border:1px solid var(--outline-variant); border-radius:var(--r); font-size:16px; color:var(--on-surface); outline:none; transition:all 200ms}
+.input:focus{border-color:var(--primary); box-shadow:0 0 0 3px rgba(34,123,113,.10)}
+.badge{display:inline-flex; align-items:center; padding:4px 10px; border-radius:var(--r); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; border:1px solid transparent}
+.badge-primary{background:var(--primary-container); color:#fff; border-color:var(--primary)}
+.badge-tertiary{background:var(--tertiary-container); color:var(--on-tertiary-container); border-color:#e8c99a}
+.chip{display:inline-flex; align-items:center; padding:8px 16px; height:32px; border-radius:var(--r); font-size:13px; font-weight:600; background:var(--surface-c); border:1px solid var(--outline-variant); letter-spacing:.02em}
+.nav{position:fixed; inset:12px 12px auto 12px; z-index:40; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border:1px solid var(--outline-variant); border-left:3px solid var(--primary); border-radius:var(--r); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 16px}
+.nav-links{display:none; gap:24px}
+.nav-links a{font-size:14px; font-weight:600; letter-spacing:.01em; padding:4px 0; border-bottom:2px solid transparent}
+.nav-links a.active{color:var(--primary); border-color:var(--primary)}
+.hamburger{width:44px; height:44px; border-radius:var(--r); border:1px solid var(--outline-variant); background:var(--surface-bright); display:grid; place-items:center; cursor:pointer}
+@media(min-width:1020px){.nav-links{display:flex} .hamburger{display:none}}
+.mobile{position:fixed; inset:0; z-index:39; background:var(--surface); display:none; padding:88px 24px 24px; overflow:auto}
+.mobile.open{display:block}
+.mobile a{display:block; padding:16px 0; border-bottom:1px solid var(--surface-high); font-size:18px; font-weight:500}
+.hero{position:relative; min-height:100vh; min-height:100dvh; display:flex; align-items:center; overflow:hidden; background:var(--surface); padding-top:72px}
+.hero-bg{position:absolute; inset:0; pointer-events:none}
+.hero-grid{position:relative; display:grid; grid-template-columns:7fr 5fr; gap:40px; align-items:center; padding:64px 0; width:100%}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr; padding:32px 0 40px}}
+.hero-card{max-width:360px; width:100%; justify-self:end; background:var(--surface-bright); border:1px solid var(--outline-variant); border-radius:var(--r); box-shadow:var(--shadow-sm); overflow:hidden}
+@media(max-width:900px){.hero-card{justify-self:start; max-width:100%}}
+.marquee{border-top:1px solid var(--surface-high); border-bottom:1px solid var(--surface-high); background:var(--surface); overflow:hidden; padding:18px 0}
+.track{display:flex; gap:32px; animation:scroll 30s linear infinite; width:max-content}
+.track span{flex:0 0 auto; display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--on-variant)}
+.track i{width:28px; height:28px; border-radius:var(--r-sm); background:var(--surface-low); border:1px solid var(--surface-high); display:grid; place-items:center; font-size:11px}
+@keyframes scroll{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+.grid12{display:grid; grid-template-columns:repeat(12,1fr); gap:24px}
+.span-6{grid-column:span 6} .span-4{grid-column:span 4} .span-8{grid-column:span 8} .span-12{grid-column:span 12}
+@media(max-width:900px){.grid12{grid-template-columns:1fr} .span-6,.span-4,.span-8{grid-column:span 1}}
+.section{padding:64px 0}
+.modal{position:fixed; inset:0; z-index:60; display:none}
+.modal.open{display:block}
+.backdrop{position:absolute; inset:0; background:rgba(32,43,41,.45); backdrop-filter:blur(12px)}
+.sheet{position:relative; min-height:100dvh; display:flex; align-items:center; justify-content:center; padding:24px}
+.sheet-card{width:100%; max-width:520px; background:var(--surface-bright); border-radius:var(--r-lg); box-shadow:var(--shadow-lg); max-height:92dvh; overflow:auto}
+.toast{position:fixed; left:16px; right:16px; bottom:16px; z-index:70; display:none; justify-content:center}
+.toast div{background:var(--inverse-surface); color:var(--inverse-on); padding:14px 18px; border-radius:var(--r); display:flex; gap:10px; align-items:center; box-shadow:var(--shadow-lg)}
+@media(min-width:720px){.toast{left:50%; right:auto; transform:translateX(-50%)}}
+.reveal{opacity:0; transform:translateY(12px); transition:opacity .6s ease-out, transform .6s ease-out}
+.reveal.in{opacity:1; transform:none}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#home" style="display:flex; align-items:center; gap:12px">
+    <img src="https://kernelwealth.co.nz/apple-touch-icon.png" alt="Kernel" style="width:28px; height:28px; border-radius:4px; object-fit:cover">
+    <span style="font-family:'Instrument Serif', Georgia, serif; font-size:18px; font-weight:400; letter-spacing:-.01em; color:var(--on-surface)">Parag Pannase</span><span style="font-weight:400; color:var(--on-variant)">& Associates</span>
+  </a>
+  <div class="nav-links">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div style="display:flex; gap:12px; align-items:center">
+    <a href="#contact" class="btn btn-ghost" style="display:none; height:44px" id="navGhost">Contact</a>
+    <button class="btn btn-primary" onclick="openGate('loan')">Get in Touch</button>
+    <button class="hamburger" id="ham" aria-label="Menu">≡</button>
+  </div>
+</nav>
+<div id="mobile" class="mobile">
+  <a href="#home" onclick="closeMobile()">Home — Confident Accessible</a>
+  <a href="#about" onclick="closeMobile()">About — Leadership</a>
+  <a href="#services" onclick="closeMobile()">Services — 4 Pillars (Lead-gated)</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <div style="margin-top:24px; display:grid; gap:12px">
+    <button class="btn btn-primary" onclick="closeMobile(); openGate('loan')" style="width:100%">Get in Touch</button>
+    <a href="#contact" class="btn btn-ghost" style="width:100%; justify-content:center" onclick="closeMobile()">Contact Sales</a>
+  </div>
+  <div class="label-sm muted" style="margin-top:16px">Warm neutrals • Teal #227b71 • Kepler + Gilroy • 48px touch</div>
+</div>
+
+<div class="hero" id="home">
+  <div class="hero-bg">
+    <video autoplay muted loop playsinline poster="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=1200" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.11; filter:grayscale(.18) hue-rotate(158deg) saturate(.88) contrast(1.05)">
+      <source src="https://videos.pexels.com/video-files/18069234/18069234-uhd_1440_1440_24fps.mp4" type="video/mp4">
+      <source src="https://videos.pexels.com/video-files/3191570/3191570-uhd_2560_1440_25fps.mp4" type="video/mp4">
+    </video>
+    <img src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; pointer-events:none">
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,255,255,.74) 0%, rgba(255,255,255,.92) 58%, #ffffff 100%)"></div>
+  </div>
+  <div class="container hero-grid">
+    <div style="display:grid; gap:24px">
+      <span class="badge badge-primary" style="width:fit-content"><span style="width:6px; height:6px; border-radius:50%; background:var(--inverse-primary); display:inline-block; margin-right:6px"></span>Est. 2009 — Fiduciary Standard</span>
+      <h1 class="display" style="margin:0">Make your<br>wealth happen<span style="color:var(--primary)">.</span></h1>
+      <p class="body-lg" style="margin:0; color:var(--on-variant); max-width:520px">Low fees, clear advice and warm guidance — direct mandates across 200+ banks, NBFCs and platforms. One confidential relationship for borrowing, wealth and protection.</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; padding-top:8px">
+        <button class="btn btn-primary" onclick="openGate('loan')">Get Started →</button>
+        <a href="#services" class="btn btn-ghost">Learn more</a>
+      </div>
+      <div style="display:flex; gap:24px; padding-top:16px; border-top:1px solid var(--surface-high); margin-top:8px">
+        <div><div class="headline-md" style="line-height:1">200+</div><div class="label-sm muted">Institutions</div></div>
+        <div style="width:1px; background:var(--surface-high)"></div>
+        <div><div class="headline-md" style="line-height:1">15+ yrs</div><div class="label-sm muted">Leadership</div></div>
+        <div style="width:1px; background:var(--surface-high)"></div>
+        <div><div class="headline-md" style="line-height:1">0.12%</div><div class="label-sm muted">Low-fee ethos</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div style="padding:24px; display:grid; gap:16px">
+        <div style="display:flex; gap:14px; align-items:center">
+          <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Parag Pannase" style="width:56px; height:56px; border-radius:var(--r); object-fit:cover; border:1px solid var(--surface-high); filter:grayscale(.08) hue-rotate(158deg) saturate(.9)">
+          <div>
+            <div class="title-lg" style="line-height:1">Parag Pannase</div>
+            <div class="label-sm muted">Principal Advisor • 15+ Years</div>
+          </div>
+          <span class="badge" style="margin-left:auto; background:var(--tertiary-container); color:var(--on-tertiary-container)">Fiduciary</span>
+        </div>
+        <div style="height:1px; background:var(--surface-high)"></div>
+        <div class="card" style="padding:16px; background:var(--surface-lowest); box-shadow:none">
+          <div class="label-md">Your KiwiSaver deserves a raise</div><div class="body-md muted" style="font-size:14px">We’ve made it simple to give it one — direct mandates, no jargon, 200+ institution leverage.</div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+          <div style="background:var(--surface-low); border:1px solid var(--surface-high); border-radius:var(--r); padding:12px; text-align:center"><div class="title-lg" style="color:var(--primary)">200+</div><div class="label-sm muted">Partners</div></div>
+          <div style="background:var(--surface-low); border:1px solid var(--surface-high); border-radius:var(--r); padding:12px; text-align:center"><div class="title-lg" style="color:var(--primary)">4</div><div class="label-sm muted">Pillars</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="marquee">
+  <div class="track">
+    <span><i>◈</i> HDFC Bank</span><span><i>◈</i> ICICI</span><span><i>◈</i> Axis</span><span><i>◈</i> Bajaj Finserv</span><span><i>◈</i> Tata Capital</span><span><i>◈</i> NZX</span><span><i>◈</i> Kernel</span><span><i>◈</i> Sharesies</span>
+    <span><i>◈</i> HDFC Bank</span><span><i>◈</i> ICICI</span><span><i>◈</i> Axis</span><span><i>◈</i> Bajaj Finserv</span><span><i>◈</i> Tata Capital</span><span><i>◈</i> NZX</span><span><i>◈</i> Kernel</span><span><i>◈</i> Sharesies</span>
+  </div>
+</div>
+
+<section class="section" id="services" style="position:relative; overflow:hidden">
+  <img src="https://images.pexels.com/photos/3184296/pexels-photo-3184296.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.04; filter:grayscale(.2) hue-rotate(158deg) saturate(.85); pointer-events:none">
+  <div class="container" style="position:relative; z-index:1">
+    <div style="max-width:720px; margin:0 0 40px">
+      <div class="label-sm" style="color:var(--primary)"><span class="tertiary-dot"></span>Services — Lead-gated</div>
+      <h2 class="headline-lg" style="margin:8px 0 0">Four pillars. <span style="font-weight:400; color:var(--on-variant)">One confident stack.</span></h2>
+      <p class="body-lg" style="margin:12px 0 0; color:var(--on-variant)">High-level overview is public. Detailed rates, sheets and comparisons unlock after a 30-second form — clarity without condescension.</p>
+      <div id="gateHint" class="label-sm" style="margin-top:12px; display:flex; gap:8px; align-items:center"><span style="width:6px; height:6px; border-radius:50%; background:var(--tertiary); display:inline-block"></span> Locked — view any plan to unlock <span id="gateState" class="badge" style="margin-left:6px; background:var(--surface-high); border:1px solid var(--surface-highest); color:var(--on-variant)">Locked</span></div>
+    </div>
+    <div class="grid12">
+      <div class="span-6 card">
+        <span class="badge badge-primary">200+ bank partners</span>
+        <h3 class="title-lg" style="margin-top:12px">Loan Facilitation</h3>
+        <p class="body-md muted">Personal, home, MSME, LAP, working capital — optimal structure via 200+ lenders.</p>
+        <img src="https://images.pexels.com/photos/3184296/pexels-photo-3184296.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Loan" style="height:160px; object-fit:cover; border-radius:var(--r); border:1px solid var(--surface-high); filter:grayscale(.12) hue-rotate(158deg) saturate(.9)">
+        <button class="btn btn-primary" onclick="openGate('loan')" style="align-self:flex-start">View Detailed Plans</button>
+        <div id="unlock-loan" style="display:none; padding-top:16px; border-top:1px solid var(--surface-high); margin-top:8px" class="body-md"><strong>Unlocked</strong> — ROI 8.40%–16% • PF 0.25%–3% • Tenure 1–30y</div>
+      </div>
+      <div class="span-6 card">
+        <span class="badge" style="background:var(--surface-c); color:var(--on-surface)">Fiduciary • Low fees 0.12%</span>
+        <h3 class="title-lg" style="margin-top:12px">Wealth Management</h3>
+        <p class="body-md muted">Index funds, PMS, AIF, fixed income — $4.8B ethos: low fees, clear advice.</p>
+        <div style="border:1px solid var(--surface-high); border-radius:var(--r); padding:12px; background:var(--surface-low)">
+          <div class="label-md">Balanced Fund • 0.12% p.a.</div><div class="body-md muted" style="font-size:14px">$4.8B under management • Index + active</div>
+        </div>
+        <img src="https://images.pexels.com/photos/3183153/pexels-photo-3183153.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Wealth" style="height:110px; object-fit:cover; border-radius:var(--r); border:1px solid var(--surface-high); margin-top:12px; filter:grayscale(.12) hue-rotate(158deg) saturate(.9)">
+        <button class="btn btn-primary" onclick="openGate('wealth')" style="margin-top:12px">View Model Portfolios</button>
+        <div id="unlock-wealth" style="display:none; padding-top:16px; border-top:1px solid var(--surface-high); margin-top:16px" class="body-md"><strong>Unlocked</strong> — 10–16% IRR • PMS ₹50L • AIF ₹1Cr</div>
+      </div>
+      <div class="span-6 card">
+        <span class="badge badge-tertiary">Protection</span>
+        <h3 class="title-lg" style="margin-top:12px">Risk & Insurance</h3>
+        <p class="body-md muted">Life • Health • Asset • Keyman — insurer-agnostic.</p>
+        <img src="https://images.pexels.com/photos/3184311/pexels-photo-3184311.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Risk" style="height:110px; object-fit:cover; border-radius:var(--r); border:1px solid var(--surface-high); filter:grayscale(.12) hue-rotate(158deg) saturate(.9)">
+        <button class="btn btn-primary" onclick="openGate('risk')" style="margin-top:12px">View Cover Comparison</button>
+        <div id="unlock-risk" style="display:none; padding-top:16px; border-top:1px solid var(--surface-high); margin-top:16px" class="body-md"><strong>Unlocked</strong> — Term ₹1Cr from ₹14k/yr • CSR 98.2%</div>
+      </div>
+      <div class="span-6 card" style="background:var(--secondary-container); color:var(--on-secondary-container); border-color:var(--secondary-container)">
+        <span class="badge" style="background:var(--tertiary); color:var(--on-tertiary)">Advisory</span>
+        <h3 class="title-lg" style="margin-top:12px; color:#fff">Strategic Advisory</h3>
+        <p class="body-md" style="color:#c9e8e5">Planning, debt restructuring, wealth transfer — diagnostic to execution.</p>
+        <img src="https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Advisory" style="height:110px; object-fit:cover; border-radius:var(--r); border:1px solid rgba(255,255,255,.12); filter:grayscale(.2) hue-rotate(158deg) saturate(.85)">
+        <button class="btn" style="background:var(--tertiary); color:var(--on-tertiary); margin-top:12px" onclick="openGate('advisory')">View Engagement Model</button>
+        <div id="unlock-advisory" style="display:none; padding-top:16px; border-top:1px solid rgba(255,255,255,.15); margin-top:16px" class="body-md"><strong>Unlocked</strong> — 90-min diagnostic • blueprint • quarterly review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about" style="background:var(--surface-c); position:relative; overflow:hidden">
+  <video autoplay muted loop playsinline poster="https://images.pexels.com/photos/3184454/pexels-photo-3184454.jpeg?auto=compress&cs=tinysrgb&w=1200" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.06; filter:grayscale(.35) hue-rotate(158deg) saturate(.75); pointer-events:none">
+    <source src="https://videos.pexels.com/video-files/18069307/18069307-uhd_1440_1440_24fps.mp4" type="video/mp4">
+  </video>
+  <div class="container" style="position:relative; z-index:1">
+    <div class="grid12">
+      <div class="span-6">
+        <div class="label-sm" style="color:var(--primary)"><span class="tertiary-dot"></span>About — Leadership</div>
+        <h2 class="headline-lg" style="margin:8px 0 0">Trust anchored in<br><span style="font-weight:400; color:var(--on-variant)">a personal track record.</span></h2>
+        <div class="card" style="margin-top:24px; background:var(--surface-bright)">
+          <div style="display:flex; gap:14px; align-items:center">
+            <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Parag Pannase" style="width:56px; height:56px; border-radius:var(--r); object-fit:cover; border:1px solid var(--surface-high)">
+            <div><div class="title-lg" style="line-height:1">Parag Pannase — Principal</div><div class="label-sm muted">15+ years • Complex debt & wealth architecture</div></div>
+          </div>
+          <p class="body-md muted" style="margin:16px 0 0">Holistic: borrowing + wealth + protection + succession. Negotiated across 200+ lenders with warm, direct guidance — a knowledgeable friend, not a gatekeeper.</p>
+          <div style="height:1px; background:var(--surface-high); margin:16px 0"></div>
+          <div style="display:grid; gap:8px" class="body-md">
+            <div style="display:flex; gap:8px"><span style="color:var(--primary)">—</span> Fiduciary first • Outcome over incentive</div>
+            <div style="display:flex; gap:8px"><span style="color:var(--primary)">—</span> Low fees, clear advice, no false urgency</div>
+          </div>
+        </div>
+      </div>
+      <div class="span-6" style="display:grid; gap:24px">
+        <div class="card" style="background:var(--primary-container); color:var(--on-primary-container); border:none">
+          <div class="label-sm" style="color:var(--inverse-primary)">Our promise</div>
+          <h3 class="headline-md" style="margin:8px 0 0">Clarity before capital.</h3>
+          <p class="body-md" style="margin:8px 0 0; color:rgba(255,255,255,.85)">Your wealth deserves a raise — and we’ve made it simple to give it one. Diagnose cash flows, liabilities and goals before any product.</p>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px">
+          <div class="card" style="text-align:center; padding:16px"><div class="title-lg">Integrity</div><div class="body-md muted" style="font-size:14px">18:1 contrast</div></div>
+          <div class="card" style="text-align:center; padding:16px"><div class="title-lg">Warmth</div><div class="body-md muted" style="font-size:14px">Confident, kind</div></div>
+          <div class="card" style="text-align:center; padding:16px"><div class="title-lg">Depth</div><div class="body-md muted" style="font-size:14px">Teal + cream</div></div>
+        </div>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center"><strong>Institutional Network</strong><span class="badge badge-primary">200+ partners</span></div>
+          <p class="body-md muted" style="margin:8px 0 0">Curated network — choice, leverage, speed.</p>
+          <img src="https://images.pexels.com/photos/3184454/pexels-photo-3184454.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Network" style="height:120px; object-fit:cover; border-radius:var(--r); border:1px solid var(--surface-high); margin-top:16px; filter:grayscale(.12) hue-rotate(158deg) saturate(.9)">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--surface); position:relative; overflow:hidden">
+  <img src="https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.04; filter:grayscale(.25) hue-rotate(158deg); pointer-events:none">
+  <div class="container" style="position:relative; z-index:1">
+    <div class="grid12">
+      <div class="span-12" style="display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; align-items:end">
+        <div><h2 class="headline-md" style="margin:0">Powering businesses of all sizes.</h2><p class="body-md muted" style="margin:8px 0 0; max-width:640px">Manufacturing, Real Estate, Healthcare — anonymized to preserve confidentiality.</p></div>
+        <span class="chip">Kernel Wealth • NZ • $4.8B</span>
+      </div>
+      <div class="span-6 card"><strong>Manufacturing — unify credit</strong><div class="body-md muted">160+ sites • Loans, WC, Risk</div></div>
+      <div class="span-6 card"><strong>Real Estate & Retail</strong><div class="body-md muted">700+ locations • LAP, Lease discounting</div></div>
+      <div class="span-12 card" style="background:var(--inverse-surface); color:var(--inverse-on); border:none; display:grid; grid-template-columns:1fr 320px; gap:24px">
+        <div>
+          <h3 class="title-lg">Make your platform a complete financial OS</h3>
+          <p class="body-md" style="color:var(--surface-high)">Embed loans, wealth & protection — lower overhead, new revenue, managed risk.</p>
+          <ul class="body-md" style="margin:12px 0 0; padding-left:16px; color:var(--surface-high)"><li>Get to market faster</li><li>Grow revenue</li><li>Manage risk</li></ul>
+        </div>
+        <img src="https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Platform" style="height:180px; object-fit:cover; border-radius:var(--r-md); border:1px solid rgba(255,255,255,.12); filter:grayscale(.12) hue-rotate(158deg)">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact" style="background:var(--surface-low); position:relative; overflow:hidden">
+  <img src="https://images.pexels.com/photos/3182743/pexels-photo-3182743.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.045; filter:grayscale(.25) hue-rotate(158deg); pointer-events:none">
+  <div class="container" style="position:relative; z-index:1">
+    <div class="grid12">
+      <div class="span-5">
+        <div class="label-sm" style="color:var(--primary)"><span class="tertiary-dot"></span>Contact</div>
+        <h2 class="headline-lg" style="margin:8px 0 0">Start with clarity.</h2>
+        <p class="body-md muted" style="margin:12px 0 0">No payment gateway. Onboarding only after consultation. Reply within one business day — direct, optimistic, no false urgency.</p>
+        <div class="card" style="margin-top:24px">
+          <div class="label-md">Direct</div>
+          <div class="body-md muted" style="margin-top:8px; display:grid; gap:6px">
+            <div>☎︎ +91 98XXX XXXXX — Mon–Sat 10AM–7PM</div>
+            <div>✉︎ contact@paragpannaseassociates.com</div>
+            <div>⌖ Maharashtra, India</div>
+          </div>
+          <img src="https://images.pexels.com/photos/3182743/pexels-photo-3182743.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Office" style="height:140px; object-fit:cover; border-radius:var(--r); border:1px solid var(--surface-high); margin-top:16px; filter:grayscale(.12) hue-rotate(158deg)">
+        </div>
+      </div>
+      <div class="span-7 card" style="background:var(--surface-bright)">
+        <form id="contactForm" novalidate style="display:grid; gap:16px">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px">
+            <div style="display:grid; gap:8px"><label class="label-md">Full name *</label><input id="c-name" class="input" placeholder="Your name"><span id="e-c-name" style="display:none; color:var(--error); font-size:12px">Enter name</span></div>
+            <div style="display:grid; gap:8px"><label class="label-md">Phone *</label><input id="c-phone" class="input" placeholder="10-digit mobile" inputmode="numeric"><span id="e-c-phone" style="display:none; color:var(--error); font-size:12px">10 digits</span></div>
+          </div>
+          <div style="display:grid; gap:8px"><label class="label-md">Email *</label><input id="c-email" class="input" placeholder="name@company.com" type="email"><span id="e-c-email" style="display:none; color:var(--error); font-size:12px">Valid email</span></div>
+          <div style="display:grid; gap:8px"><label class="label-md">Requirement *</label><select id="c-req" class="input"><option value="">Select</option><option>Loan</option><option>Wealth</option><option>Risk</option><option>Advisory</option></select><span id="e-c-req" style="display:none; color:var(--error); font-size:12px">Select one</span></div>
+          <div style="display:grid; gap:8px"><label class="label-md">Message</label><textarea class="input" style="height:88px; resize:vertical" placeholder="Goal in one line — e.g., home loan ₹75L…"></textarea></div>
+          <button class="btn btn-primary" style="width:100%; justify-content:center">Request Consultation</button>
+          <div class="label-sm muted" style="text-align:center">Confidential • 48px touch • Kepler + Gilroy</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="background:var(--inverse-surface); color:var(--inverse-on); padding:40px 0 24px">
+  <div class="container grid12">
+    <div class="span-4"><div style="display:flex; gap:10px; align-items:center"><img src="https://kernelwealth.co.nz/apple-touch-icon.png" alt="Kernel" style="width:28px; height:28px; border-radius:4px"><span style="font-family:'Instrument Serif', Georgia, serif; font-size:18px">Parag Pannase & Associates</span></div><p class="body-md" style="margin:12px 0 0; color:var(--surface-high)">Kernel system — Confident Accessible • Teal #227b71 • Cream #f9f7f4 • 48px • 16px radius</p></div>
+    <div class="span-4" style="display:grid; grid-template-columns:1fr 1fr; gap:16px"><div><div class="label-md" style="color:var(--inverse-on)">Sitemap</div><a href="#home" style="display:block; margin-top:8px; color:var(--surface-high)">Home</a><a href="#about" style="color:var(--surface-high)">About</a><a href="#services" style="color:var(--surface-high)">Services</a><a href="#contact" style="color:var(--surface-high)">Contact</a></div><div><div class="label-md" style="color:var(--inverse-on)">Service</div><div class="body-md" style="color:var(--surface-high); font-size:14px">Loans • Wealth • Risk • Advisory</div></div></div>
+    <div class="span-4"><div class="label-md" style="color:var(--inverse-on)">Design System</div><div class="body-md" style="color:var(--surface-high); font-size:14px; margin-top:8px">Primary #227b71 • Secondary #05786b • Tertiary #aa610b • Surface #f9f7f4<br>Rounded 4/8/12/16 • Kepler 64/40/28 • Grid 1232</div></div>
+    <div class="span-12" style="height:1px; background:var(--outline); opacity:.2; margin:24px 0 16px"></div>
+    <div class="span-12" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap"><span class="label-sm" style="color:var(--surface-high)">© 2026 Kernel-styled • Confident Accessible</span><span class="label-sm" style="color:var(--surface-high)">Elevation md/lg • 12-col • 24px gutter</span></div>
+  </div>
+</footer>
+
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="backdrop" onclick="closeGate()"></div>
+  <div class="sheet"><div class="sheet-card">
+    <div style="padding:24px 24px 0; display:flex; justify-content:space-between; gap:16px">
+      <div><div class="label-sm" style="color:var(--primary)" id="m-kicker">Unlock</div><div class="headline-md" style="margin-top:4px" id="m-title">Unlock sheet</div><div class="body-md muted" style="margin-top:4px">30 seconds — then instant access.</div></div>
+      <button onclick="closeGate()" style="width:44px; height:44px; border-radius:var(--r-sm); border:1px solid var(--surface-high); background:var(--surface-bright); cursor:pointer">✕</button>
+    </div>
+    <div id="formView" style="padding:24px; display:grid; gap:16px">
+      <form id="gateForm" novalidate style="display:grid; gap:16px">
+        <div style="display:grid; gap:8px"><label class="label-md">Full name *</label><input id="g-name" class="input" placeholder="Parag Pannase"><span id="e-g-name" style="display:none; color:var(--error); font-size:12px">At least 2 characters</span></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px">
+          <div style="display:grid; gap:8px"><label class="label-md">Phone *</label><input id="g-phone" class="input" placeholder="10-digit" inputmode="numeric"><span id="e-g-phone" style="display:none; color:var(--error); font-size:12px">10 digits</span></div>
+          <div style="display:grid; gap:8px"><label class="label-md">Email *</label><input id="g-email" class="input" placeholder="you@example.com" type="email"><span id="e-g-email" style="display:none; color:var(--error); font-size:12px">Valid email</span></div>
+        </div>
+        <div style="display:grid; gap:8px"><label class="label-md">Requirement *</label><select id="g-req" class="input"><option value="">Select</option><option>Loan — Personal / Home / Business / LAP</option><option>Wealth — MF / PMS / AIF</option><option>Risk — Life / Health</option><option>Advisory — Planning / Estate</option></select><span id="e-g-req" style="display:none; color:var(--error); font-size:12px">Select one</span></div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center">Unlock Instantly</button>
+        <div class="label-sm muted" style="text-align:center">Secure • Lead sent to Parag Sir’s team</div>
+      </form>
+    </div>
+    <div id="okView" style="display:none; padding:24px">
+      <div style="background:var(--surface-low); border:1px solid var(--surface-high); border-radius:var(--r); padding:16px; display:flex; gap:12px; align-items:center"><span style="width:32px; height:32px; border-radius:var(--r-full); background:var(--tertiary-container); color:var(--on-tertiary-container); display:grid; place-items:center">✓</span><div><div class="label-md" style="color:var(--primary)">Unlocked</div><div class="body-md muted">Thanks — team will contact within one business day.</div></div></div>
+      <div id="okBody" class="card" style="margin-top:16px; background:var(--surface-low)"></div>
+      <div style="display:flex; gap:12px; margin-top:16px">
+        <button onclick="closeGate()" class="btn btn-primary" style="flex:1; justify-content:center">Continue</button>
+        <a href="#contact" onclick="closeGate()" class="btn btn-ghost" style="flex:1; justify-content:center">Schedule Call</a>
+      </div>
+    </div>
+  </div></div>
+</div>
+<div id="toast" class="toast"><div><span style="width:22px; height:22px; border-radius:var(--r-full); background:var(--tertiary-container); color:var(--on-tertiary-container); display:grid; place-items:center; font-size:12px">✓</span><span id="toastMsg">Unlocked</span></div></div>
+
+<script>
+let unlocked=localStorage.getItem('ppa_kernel_unlocked')==='1';
+const data={
+  loan:{kicker:'01 — Loan', title:'Loan — detailed rates', html:'<div class=title-lg>Loan structure</div><div class=\"body-md muted\" style=\"margin-top:8px\">Bank-wise ROI 8.40%–16% • PF 0.25%–3% • Tenure 1–30y • FOIR/LTV sheets + 48-hr pre-approval. 200+ bank partners.</div>'},
+  wealth:{kicker:'02 — Wealth', title:'Wealth — model portfolios', html:'<div class=title-lg>Model portfolios</div><div class=\"body-md muted\" style=\"margin-top:8px\">Conservative 10–11% • Balanced 12–14% • Growth 14–16% IRR • PMS ₹50L • AIF ₹1Cr • Low fees 0.12%</div>'},
+  risk:{kicker:'03 — Risk', title:'Risk — insurer comparison', html:'<div class=title-lg>Cover comparison</div><div class=\"body-md muted\" style=\"margin-top:8px\">Term ₹1Cr from ₹14k/yr • Health ₹5L+20L • CSR 98.2%</div>'},
+  advisory:{kicker:'04 — Advisory', title:'Advisory — engagement', html:'<div class=title-lg>Three steps</div><div class=\"body-md muted\" style=\"margin-top:8px\">Diagnostic 90-min → Blueprint → Quarterly review & estate docs.</div>'}
+};
+function sync(){
+  const s=document.getElementById('gateState');
+  if(unlocked){
+    if(s){ s.textContent='Unlocked'; s.style.background='var(--surface-c)'; s.style.borderColor='var(--surface-highest)'; s.style.color='var(--on-surface)'; }
+    ['loan','wealth','risk','advisory'].forEach(k=>{ const el=document.getElementById('unlock-'+k); if(el) el.style.display='block'; });
+  }
+}
+sync();
+function openGate(k){
+  window._pending=k;
+  if(unlocked){ showOk(k); return; }
+  const m=data[k];
+  document.getElementById('m-kicker').textContent=m.kicker;
+  document.getElementById('m-title').textContent=m.title;
+  document.getElementById('formView').style.display='grid';
+  document.getElementById('okView').style.display='none';
+  document.getElementById('modal').classList.add('open'); document.body.style.overflow='hidden';
+  const map={loan:'Loan — Personal / Home / Business / LAP', wealth:'Wealth — MF / PMS / AIF', risk:'Risk — Life / Health', advisory:'Advisory — Planning / Estate'};
+  const sel=document.getElementById('g-req'); if(map[k]) sel.value=map[k];
+}
+function showOk(k){
+  const m=data[k];
+  document.getElementById('m-kicker').textContent=m.kicker;
+  document.getElementById('m-title').textContent='Access granted';
+  document.getElementById('formView').style.display='none';
+  document.getElementById('okView').style.display='block';
+  document.getElementById('okBody').innerHTML=m.html;
+  document.getElementById('modal').classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeGate(){ document.getElementById('modal').classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('gateForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const n=document.getElementById('g-name').value.trim(), p=document.getElementById('g-phone').value.replace(/\D/g,''), em=document.getElementById('g-email').value.trim(), r=document.getElementById('g-req').value;
+  const checks=[['e-g-name', n.length>=2],['e-g-phone', /^\d{10}$/.test(p)],['e-g-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)],['e-g-req', !!r]];
+  let ok=true; checks.forEach(([id,cond])=>{ document.getElementById(id).style.display=cond?'none':'block'; if(!cond) ok=false; });
+  if(!ok) return;
+  localStorage.setItem('ppa_kernel_unlocked','1'); unlocked=true; sync();
+  document.getElementById('formView').style.display='none'; document.getElementById('okView').style.display='block';
+  document.getElementById('okBody').innerHTML=data[window._pending||'loan'].html;
+  toast('Welcome — unlocked. Lead sent.');
+});
+function toast(msg){ const t=document.getElementById('toast'); document.getElementById('toastMsg').textContent=msg; t.style.display='flex'; setTimeout(()=>t.style.display='none',3400); }
+document.getElementById('contactForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const n=document.getElementById('c-name').value.trim(), p=document.getElementById('c-phone').value.replace(/\D/g,''), em=document.getElementById('c-email').value.trim(), r=document.getElementById('c-req').value;
+  const checks=[['e-c-name', n.length>=2],['e-c-phone', /^\d{10}$/.test(p)],['e-c-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)],['e-c-req', !!r]];
+  let ok=true; checks.forEach(([id,cond])=>{ document.getElementById(id).style.display=cond?'none':'block'; if(!cond) ok=false; });
+  if(!ok) return;
+  toast('Request sent — team will reply within 1 business day.'); e.target.reset();
+});
+const ham=document.getElementById('ham'), mobile=document.getElementById('mobile');
+ham.addEventListener('click', ()=>{ const o=mobile.classList.toggle('open'); ham.textContent=o?'✕':'≡'; });
+const links=[...document.querySelectorAll('.nav-links a')];
+window.addEventListener('scroll', ()=>{
+  let cur='home';
+  ['home','about','services','contact'].forEach(id=>{ const el=document.getElementById(id); if(window.scrollY >= el.offsetTop - 80) cur=id; });
+  links.forEach(a=> a.classList.toggle('active', a.getAttribute('href')==='#'+cur));
+});
+const reveals=document.querySelectorAll('.card, .hero-card');
+const io=new IntersectionObserver((ents)=> ents.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('reveal','in'); io.unobserve(en.target);} }),{threshold:.12});
+reveals.forEach(el=>{ el.classList.add('reveal'); io.observe(el); });
+</script>
+</body>
+</html>

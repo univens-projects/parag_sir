@@ -1,0 +1,442 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parag Pannase & Associates - Stripe HDS Light - Precision Financial Infrastructure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand-violet-mid:#7f7dfc; --surface-quiet:#f8fafd; --surface-white:#ffffff;
+  --brand-indigo:#533afd; --brand-periwinkle:#7389ff; --heading-solid:#061b31; --heading-subdued:#64748d;
+  --orange-accent:#ff6118; --text-soft:#50617a; --neutral-border:#e5edf5;
+  --r-xs:1px; --r-sm:4px; --r-md:6px; --r-lg:8px; --r-xl:16px;
+  --s-1:2px; --s-2:4px; --s-3:6px; --s-4:8px; --s-5:10px; --s-6:12px; --s-7:16px; --s-8:20px; --s-9:24px; --s-10:32px; --s-11:40px; --s-12:64px; --s-13:96px;
+  --shadow-soft:0px 20.187px 40.374px -20.187px rgba(0,0,0,.10);
+  --shadow-sm:0px 2px 5px rgba(0,0,0,.10);
+  --shadow-md-top:0px 15px 35px rgba(23,23,23,.08);
+  --shadow-xs:0px 3px 6px rgba(23,23,23,.06);
+  --shadow-lg:0px 16px 32px rgba(50,50,93,.12);
+}
+*{box-sizing:border-box; min-width:0}
+html{scroll-behavior:smooth; scroll-padding-top:72px; overflow-x:hidden; max-width:100%}
+body{margin:0; background:var(--surface-white); color:var(--heading-solid); font-family:"sohne-var", "SF Pro Display", Inter, system-ui, -apple-system, sans-serif; font-size:16px; font-weight:400; line-height:1.4; -webkit-font-smoothing:antialiased; overflow-x:hidden; max-width:100%; width:100%}
+img, video, iframe{max-width:100%; display:block}
+.container, .hero, .hero-grid, .grid12, .track, .marquee, .section{max-width:100%; min-width:0}
+a{color:inherit; text-decoration:none}
+.container{max-width:1120px; margin:0 auto; padding:0 24px}
+@media(max-width:768px){.container{padding:0 16px}}
+.display{font-family:"sohne-var","SF Pro Display",sans-serif; font-size:44px; font-weight:300; line-height:1.03; letter-spacing:-0.02em; color:var(--heading-solid)}
+@media(max-width:900px){.display{font-size:32px}}
+.section-h-lg{font-family:"sohne-var","SF Pro Display",sans-serif; font-size:26px; font-weight:300; line-height:1.12; letter-spacing:-0.01em; color:var(--heading-solid)}
+.section-h-md{font-family:"sohne-var","SF Pro Display",sans-serif; font-size:22px; font-weight:300; line-height:1.1; letter-spacing:-0.01em; color:var(--heading-solid)}
+.body{font-family:"sohne-var","SF Pro Display",sans-serif; font-size:16px; font-weight:400; line-height:1.4; color:var(--text-soft)}
+.body-light{font-family:"sohne-var","SF Pro Display",sans-serif; font-size:16px; font-weight:300; line-height:1.4; color:var(--text-soft)}
+.label{font-family:"sohne-var","SF Pro Display",sans-serif; font-size:14px; font-weight:400; line-height:1; color:var(--heading-subdued)}
+.micro{font-family:"sohne-var","SF Pro Display",sans-serif; font-size:11px; font-weight:300; line-height:1.45; color:var(--text-soft)}
+.stat{font-family:"sohne-var","SF Pro Display",sans-serif; font-size:10px; font-weight:400; line-height:1.15; letter-spacing:0.1px; text-transform:uppercase; color:var(--heading-subdued)}
+.btn{height:40px; padding:0 16px; border-radius:var(--r-sm); font-family:"sohne-var","SF Pro Display",sans-serif; font-size:14px; font-weight:400; line-height:1; display:inline-flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; border:none; transition:all 200ms ease; white-space:nowrap}
+.btn-primary{background:var(--brand-indigo); color:#fff; box-shadow:var(--shadow-xs)}
+.btn-primary:hover{background:#4434d4}
+.btn-orange{background:var(--orange-accent); color:#fff; box-shadow:var(--shadow-xs)}
+.btn-orange:hover{background:#e55714}
+.btn-ghost{background:transparent; color:var(--brand-indigo); border:1px solid var(--neutral-border)}
+.btn-ghost:hover{background:var(--surface-quiet)}
+.card{background:var(--surface-white); border:1px solid var(--neutral-border); border-radius:var(--r-xl); padding:24px; box-shadow:var(--shadow-soft); transition:box-shadow 200ms, transform 200ms}
+.card:hover{box-shadow:var(--shadow-lg); transform:translateY(-1px)}
+.input{width:100%; height:40px; padding:8px 12px; background:var(--surface-white); border:1px solid var(--neutral-border); border-radius:var(--r-md); font-family:"sohne-var","SF Pro Display",sans-serif; font-size:14px; color:var(--heading-solid); outline:none; transition:border-color 200ms, box-shadow 200ms}
+.input:focus{border-color:var(--brand-indigo); box-shadow:0 0 0 3px rgba(83,58,253,.10)}
+.badge{display:inline-flex; align-items:center; padding:4px 8px; border-radius:var(--r-sm); font-family:"sohne-var","SF Pro Display",sans-serif; font-size:11px; font-weight:300; line-height:1.45; border:1px solid var(--neutral-border)}
+.badge-indigo{background:var(--brand-indigo); color:#fff; border-color:var(--brand-indigo)}
+.badge-orange{background:var(--orange-accent); color:#fff; border-color:var(--orange-accent)}
+.nav{position:fixed; inset:12px 12px auto 12px; z-index:40; background:rgba(255,255,255,.82); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid var(--neutral-border); border-radius:var(--r-lg); box-shadow:var(--shadow-xs); display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 16px}
+.nav-links{display:none; gap:24px}
+.nav-links a{font-family:"sohne-var","SF Pro Display",sans-serif; font-size:14px; font-weight:400; color:var(--text-soft); padding:4px 0; border-bottom:2px solid transparent}
+.nav-links a.active{color:var(--brand-indigo); border-color:var(--brand-indigo)}
+.hamburger{width:40px; height:40px; border-radius:var(--r-md); border:1px solid var(--neutral-border); background:var(--surface-white); display:grid; place-items:center; cursor:pointer}
+@media(min-width:1020px){.nav-links{display:flex} .hamburger{display:none}}
+.mobile{position:fixed; inset:0; z-index:39; background:var(--surface-white); display:none; padding:88px 24px 24px; overflow:auto}
+.mobile.open{display:block}
+.mobile a{display:block; padding:16px 0; border-bottom:1px solid var(--neutral-border); font-family:"sohne-var","SF Pro Display",sans-serif; font-size:16px; font-weight:400}
+.hero{position:relative; min-height:100vh; min-height:100dvh; display:flex; align-items:center; overflow:hidden; background:var(--surface-white); padding-top:72px}
+.hero-gradient{position:absolute; inset:0; height:58%; pointer-events:none; background:
+ radial-gradient(820px 380px at 14% 18%, #ff6118 0%, transparent 58%),
+ radial-gradient(760px 400px at 42% 16%, #ff7a9e 0%, transparent 62%),
+ radial-gradient(680px 360px at 66% 14%, #7f7dfc 0%, transparent 60%),
+ radial-gradient(620px 340px at 84% 20%, #7389ff 0%, transparent 62%),
+ radial-gradient(540px 320px at 78% 36%, #533afd 0%, transparent 62%);
+ opacity:.92}
+.hero-gradient::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 45%, rgba(255,255,255,.88) 78%, var(--surface-white) 100%)}
+.hero-grid{position:relative; display:grid; grid-template-columns:7fr 5fr; gap:40px; align-items:center; padding:64px 0; width:100%}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr; padding:32px 0 40px}}
+.hero-card{max-width:360px; width:100%; justify-self:end; background:var(--surface-white); border:1px solid var(--neutral-border); border-radius:var(--r-xl); box-shadow:var(--shadow-lg); overflow:hidden}
+@media(max-width:900px){.hero-card{justify-self:start; max-width:100%}}
+.marquee{border-top:1px solid var(--neutral-border); border-bottom:1px solid var(--neutral-border); background:var(--surface-white); overflow:hidden; padding:16px 0}
+.track{display:flex; gap:32px; animation:scroll 30s linear infinite; width:max-content}
+.track span{flex:0 0 auto; display:flex; align-items:center; gap:8px; font-family:"sohne-var","SF Pro Display",sans-serif; font-size:11px; font-weight:300; color:var(--text-soft)}
+.track i{width:28px; height:28px; border-radius:var(--r-sm); background:var(--surface-quiet); border:1px solid var(--neutral-border); display:grid; place-items:center; font-size:11px}
+@keyframes scroll{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+.grid12{display:grid; grid-template-columns:repeat(12,1fr); gap:24px; width:100%}
+.span-6{grid-column:span 6} .span-4{grid-column:span 4} .span-8{grid-column:span 8} .span-12{grid-column:span 12}
+@media(max-width:900px){.grid12{grid-template-columns:1fr} .span-6,.span-4,.span-8{grid-column:span 1}}
+.section{padding:64px 0; overflow:hidden; width:100%}
+.section-quiet{background:var(--surface-quiet); overflow:hidden}
+.modal{position:fixed; inset:0; z-index:60; display:none}
+.modal.open{display:block}
+.backdrop{position:absolute; inset:0; background:rgba(6,27,49,.45); backdrop-filter:blur(12px)}
+.sheet{position:relative; min-height:100dvh; display:flex; align-items:center; justify-content:center; padding:24px}
+.sheet-card{width:100%; max-width:520px; background:var(--surface-white); border-radius:var(--r-lg); box-shadow:var(--shadow-lg); max-height:92dvh; overflow:auto; border:1px solid var(--neutral-border)}
+.toast{position:fixed; left:16px; right:16px; bottom:16px; z-index:70; display:none; justify-content:center}
+.toast div{background:var(--heading-solid); color:#fff; padding:12px 16px; border-radius:var(--r-md); display:flex; gap:10px; align-items:center; box-shadow:var(--shadow-lg); font-family:"sohne-var","SF Pro Display",sans-serif; font-size:14px}
+@media(min-width:720px){.toast{left:50%; right:auto; transform:translateX(-50%)}}
+.reveal{opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .6s ease}
+.reveal.in{opacity:1; transform:none}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#home" style="display:flex; align-items:center; gap:10px">
+    <span style="width:28px; height:28px; border-radius:var(--r-sm); background:var(--brand-indigo); color:#fff; display:grid; place-items:center; font-size:11px; font-weight:600">PP</span>
+    <span style="font-family:'sohne-var','SF Pro Display',sans-serif; font-size:16px; font-weight:400; color:var(--heading-solid)">Parag Pannase</span><span style="font-weight:300; color:var(--heading-subdued)">& Associates</span>
+  </a>
+  <div class="nav-links">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div style="display:flex; gap:12px; align-items:center">
+    <a href="#contact" class="btn btn-ghost" style="display:none" id="navGhost">Contact</a>
+    <button class="btn btn-primary" onclick="openGate('loan')">Get in Touch</button>
+    <button class="hamburger" id="ham" aria-label="Menu">â‰¡</button>
+  </div>
+</nav>
+<div id="mobile" class="mobile">
+  <a href="#home" onclick="closeMobile()">Home - Spectral</a>
+  <a href="#about" onclick="closeMobile()">About - Leadership</a>
+  <a href="#services" onclick="closeMobile()">Services - 4 Pillars (Lead-gated)</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <div style="margin-top:24px; display:grid; gap:12px">
+    <button class="btn btn-primary" onclick="closeMobile(); openGate('loan')" style="width:100%">Get in Touch</button>
+    <a href="#contact" class="btn btn-ghost" style="width:100%; justify-content:center" onclick="closeMobile()">Contact Sales</a>
+  </div>
+  <div class="micro" style="margin-top:16px">sohne-var 300/400 â€¢ Spectral orangeâ†’blue â€¢ 8px grid â€¢ 4â€“6px radii</div>
+</div>
+
+<div class="hero" id="home">
+  <div class="hero-gradient"></div>
+  <video autoplay muted loop playsinline poster="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=1200" style="position:absolute; inset:0; width:100%; height:58%; object-fit:cover; opacity:.09; pointer-events:none">
+    <source src="https://videos.pexels.com/video-files/18069234/18069234-uhd_1440_1440_24fps.mp4" type="video/mp4">
+    <source src="https://videos.pexels.com/video-files/3191570/3191570-uhd_2560_1440_25fps.mp4" type="video/mp4">
+  </video>
+  <div class="container hero-grid">
+    <div style="display:grid; gap:16px">
+      <span class="badge badge-indigo" style="width:fit-content">Est. 2009 - Fiduciary Standard</span>
+      <h1 class="display" style="margin:0; max-width:560px">Financial infrastructure <span style="font-weight:300; color:var(--heading-subdued)">for wealth that compounds.</span></h1>
+      <p class="body" style="margin:0; max-width:520px">Direct mandates across 200+ banks, NBFCs and platforms. One confidential relationship for borrowing, wealth and protection - precision-engineered, not jargon.</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; padding-top:8px">
+        <button class="btn btn-primary" onclick="openGate('loan')">Get Started â†’</button>
+        <a href="#services" class="btn btn-ghost">Learn more</a>
+      </div>
+      <div style="display:flex; gap:24px; padding-top:16px; border-top:1px solid var(--neutral-border); margin-top:8px">
+        <div><div class="section-h-md" style="line-height:1">200+</div><div class="stat">Institutions</div></div>
+        <div style="width:1px; background:var(--neutral-border)"></div>
+        <div><div class="section-h-md" style="line-height:1">15+ yrs</div><div class="stat">Leadership</div></div>
+        <div style="width:1px; background:var(--neutral-border)"></div>
+        <div><div class="section-h-md" style="line-height:1">0.12%</div><div class="stat">Low-fee ethos</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div style="height:3px; background:var(--brand-indigo)"></div>
+      <div style="padding:20px; display:grid; gap:14px">
+        <div style="display:flex; gap:12px; align-items:center">
+          <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Parag Pannase" style="width:48px; height:48px; border-radius:var(--r-md); object-fit:cover; border:1px solid var(--neutral-border);">
+          <div>
+            <div style="font-family:'sohne-var','SF Pro Display',sans-serif; font-size:16px; font-weight:400; color:var(--heading-solid); line-height:1">Parag Pannase</div>
+            <div class="micro">Principal Advisor â€¢ 15+ Years</div>
+          </div>
+          <span class="badge" style="margin-left:auto; background:var(--surface-quiet); border:1px solid var(--neutral-border); color:var(--text-soft)">Fiduciary</span>
+        </div>
+        <div style="height:1px; background:var(--neutral-border)"></div>
+        <div style="background:var(--surface-quiet); border:1px solid var(--neutral-border); border-radius:var(--r-md); padding:12px">
+          <div style="font-family:'sohne-var','SF Pro Display',sans-serif; font-size:14px; font-weight:400; color:var(--heading-solid)">Your wealth deserves a raise</div><div class="micro">Weâ€™ve made it simple - 200+ institution leverage, no jargon.</div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+          <div style="background:var(--surface-quiet); border:1px solid var(--neutral-border); border-radius:var(--r-md); padding:10px; text-align:center"><div style="font-family:'sohne-var','SF Pro Display',sans-serif; font-size:16px; font-weight:400; color:var(--brand-indigo)">200+</div><div class="stat">Partners</div></div>
+          <div style="background:var(--surface-quiet); border:1px solid var(--neutral-border); border-radius:var(--r-md); padding:10px; text-align:center"><div style="font-family:'sohne-var','SF Pro Display',sans-serif; font-size:16px; font-weight:400; color:var(--brand-indigo)">4</div><div class="stat">Pillars</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="marquee">
+  <div class="track">
+    <span><i>â-ˆ</i> HDFC Bank</span><span><i>â-ˆ</i> ICICI</span><span><i>â-ˆ</i> Axis</span><span><i>â-ˆ</i> Bajaj Finserv</span><span><i>â-ˆ</i> Tata Capital</span><span><i>â-ˆ</i> NZX</span><span><i>â-ˆ</i> Kernel</span><span><i>â-ˆ</i> Sharesies</span>
+    <span><i>â-ˆ</i> HDFC Bank</span><span><i>â-ˆ</i> ICICI</span><span><i>â-ˆ</i> Axis</span><span><i>â-ˆ</i> Bajaj Finserv</span><span><i>â-ˆ</i> Tata Capital</span><span><i>â-ˆ</i> NZX</span><span><i>â-ˆ</i> Kernel</span><span><i>â-ˆ</i> Sharesies</span>
+  </div>
+</div>
+
+<section class="section" id="services" style="position:relative; overflow:hidden; background:var(--surface-white)">
+  <img src="https://images.pexels.com/photos/3184296/pexels-photo-3184296.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.03; pointer-events:none">
+  <div class="container" style="position:relative; z-index:1">
+    <div style="max-width:720px; margin:0 0 32px">
+      <div class="micro" style="color:var(--brand-indigo)">Services - Lead-gated</div>
+      <h2 class="section-h-lg" style="margin:8px 0 0">Four pillars. <span style="font-weight:300; color:var(--heading-subdued)">One confident stack.</span></h2>
+      <p class="body" style="margin:12px 0 0; color:var(--text-soft)">High-level overview is public. Detailed rates and sheets unlock after a 30-second form - precision without exposure.</p>
+      <div id="gateHint" class="micro" style="margin-top:12px; display:flex; gap:8px; align-items:center"><span style="width:6px; height:6px; border-radius:50%; background:var(--orange-accent); display:inline-block"></span> Locked - view any plan to unlock <span id="gateState" class="badge" style="margin-left:6px; background:var(--surface-quiet); border:1px solid var(--neutral-border); color:var(--text-soft)">Locked</span></div>
+    </div>
+    <div class="grid12">
+      <div class="span-6 card">
+        <span class="badge badge-indigo">200+ bank partners</span>
+        <h3 class="section-h-md" style="margin-top:12px">Loan Facilitation</h3>
+        <p class="body" style="color:var(--text-soft)">Personal, home, MSME, LAP, working capital - optimal structure via 200+ lenders.</p>
+        <img loading="lazy" width="800" height="160" src="https://images.pexels.com/photos/3184296/pexels-photo-3184296.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Loan" style="height:160px; object-fit:cover; border-radius:var(--r-md); border:1px solid var(--neutral-border);">
+        <button class="btn btn-primary" onclick="openGate('loan')" style="align-self:flex-start">View Detailed Plans</button>
+        <div id="unlock-loan" style="display:none; padding-top:16px; border-top:1px solid var(--neutral-border); margin-top:8px" class="body"> <strong>Unlocked</strong> - ROI 8.40%â€“16% â€¢ PF 0.25%â€“3% â€¢ Tenure 1â€“30y</div>
+      </div>
+      <div class="span-6 card">
+        <span class="badge" style="background:var(--surface-quiet); border:1px solid var(--neutral-border); color:var(--text-soft)">Fiduciary â€¢ Low fees 0.12%</span>
+        <h3 class="section-h-md" style="margin-top:12px">Wealth Management</h3>
+        <p class="body" style="color:var(--text-soft)">Index funds, PMS, AIF, fixed income - $4.8B ethos: low fees, clear advice.</p>
+        <div style="border:1px solid var(--neutral-border); border-radius:var(--r-md); padding:12px; background:var(--surface-quiet)">
+          <div style="font-family:'sohne-var','SF Pro Display',sans-serif; font-size:14px; font-weight:400; color:var(--heading-solid)">Balanced Fund â€¢ 0.12% p.a.</div><div class="micro">$4.8B under management â€¢ Index + active</div>
+        </div>
+        <img loading="lazy" width="600" height="110" src="https://images.pexels.com/photos/3183153/pexels-photo-3183153.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Wealth" style="height:110px; object-fit:cover; border-radius:var(--r-md); border:1px solid var(--neutral-border); margin-top:12px;">
+        <button class="btn btn-primary" onclick="openGate('wealth')" style="margin-top:12px">View Model Portfolios</button>
+        <div id="unlock-wealth" style="display:none; padding-top:16px; border-top:1px solid var(--neutral-border); margin-top:16px" class="body"><strong>Unlocked</strong> - 10â€“16% IRR â€¢ PMS â‚¹50L â€¢ AIF â‚¹1Cr</div>
+      </div>
+      <div class="span-6 card">
+        <span class="badge" style="background:var(--surface-quiet); border:1px solid var(--neutral-border); color:var(--text-soft)">Protection</span>
+        <h3 class="section-h-md" style="margin-top:12px">Risk & Insurance</h3>
+        <p class="body" style="color:var(--text-soft)">Life â€¢ Health â€¢ Asset â€¢ Keyman - insurer-agnostic.</p>
+        <img loading="lazy" width="600" height="110" src="https://images.pexels.com/photos/3184311/pexels-photo-3184311.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Risk" style="height:110px; object-fit:cover; border-radius:var(--r-md); border:1px solid var(--neutral-border);">
+        <button class="btn btn-primary" onclick="openGate('risk')" style="margin-top:12px">View Cover Comparison</button>
+        <div id="unlock-risk" style="display:none; padding-top:16px; border-top:1px solid var(--neutral-border); margin-top:16px" class="body"><strong>Unlocked</strong> - Term â‚¹1Cr from â‚¹14k/yr â€¢ CSR 98.2%</div>
+      </div>
+      <div class="span-6 card" style="background:var(--heading-solid); color:#fff; border-color:var(--heading-solid)">
+        <span class="badge badge-orange">Advisory</span>
+        <h3 class="section-h-md" style="margin-top:12px; color:#fff">Strategic Advisory</h3>
+        <p class="body" style="color:var(--heading-subdued)">Planning, debt restructuring, wealth transfer - diagnostic to execution.</p>
+        <img loading="lazy" width="600" height="110" src="https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Advisory" style="height:110px; object-fit:cover; border-radius:var(--r-md); border:1px solid rgba(255,255,255,.12);">
+        <button class="btn btn-orange" style="margin-top:12px" onclick="openGate('advisory')">View Engagement Model</button>
+        <div id="unlock-advisory" style="display:none; padding-top:16px; border-top:1px solid rgba(255,255,255,.15); margin-top:16px" class="body" style="color:#fff"><strong>Unlocked</strong> - 90-min diagnostic â€¢ blueprint â€¢ quarterly review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-quiet" id="about" style="position:relative; overflow:hidden">
+  <video autoplay muted loop playsinline poster="https://images.pexels.com/photos/3184454/pexels-photo-3184454.jpeg?auto=compress&cs=tinysrgb&w=1200" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.05; pointer-events:none">
+    <source src="https://videos.pexels.com/video-files/18069307/18069307-uhd_1440_1440_24fps.mp4" type="video/mp4">
+  </video>
+  <div class="container" style="position:relative; z-index:1">
+    <div class="grid12">
+      <div class="span-6">
+        <div class="micro" style="color:var(--brand-indigo)">About - Leadership</div>
+        <h2 class="section-h-lg" style="margin:8px 0 0">Trust anchored in<br><span style="font-weight:300; color:var(--heading-subdued)">a personal track record.</span></h2>
+        <div class="card" style="margin-top:24px; background:var(--surface-white)">
+          <div style="display:flex; gap:14px; align-items:center">
+            <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Parag Pannase" style="width:56px; height:56px; border-radius:var(--r-md); object-fit:cover; border:1px solid var(--neutral-border)">
+            <div><div style="font-family:'sohne-var','SF Pro Display',sans-serif; font-size:16px; font-weight:400; color:var(--heading-solid); line-height:1">Parag Pannase - Principal</div><div class="micro">15+ years â€¢ Complex debt & wealth architecture</div></div>
+          </div>
+          <p class="body" style="margin:16px 0 0; color:var(--text-soft)">Holistic: borrowing + wealth + protection + succession. Negotiated across 200+ lenders with precision and care.</p>
+          <div style="height:1px; background:var(--neutral-border); margin:16px 0"></div>
+          <div style="display:grid; gap:8px" class="body">
+            <div style="display:flex; gap:8px"><span style="color:var(--brand-indigo)">-</span> Fiduciary first â€¢ Outcome over incentive</div>
+            <div style="display:flex; gap:8px"><span style="color:var(--brand-indigo)">-</span> Small radii 4â€“6px â€¢ 8px grid â€¢ Layered elevation</div>
+          </div>
+        </div>
+      </div>
+      <div class="span-6" style="display:grid; gap:24px">
+        <div class="card" style="background:var(--heading-solid); color:#fff; border:none">
+          <div class="micro" style="color:var(--brand-periwinkle)">Our promise</div>
+          <h3 class="section-h-md" style="margin:8px 0 0; color:#fff">Clarity before capital.</h3>
+          <p class="body" style="margin:8px 0 0; color:rgba(255,255,255,.82)">Your wealth deserves a raise - and weâ€™ve made it simple to give it one. sohne-var 300 for display, 400 for body.</p>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px">
+          <div class="card" style="text-align:center; padding:16px"><div style="font-family:'sohne-var','SF Pro Display',sans-serif; font-size:16px; font-weight:400; color:var(--heading-solid)">Integrity</div><div class="micro">300/400</div></div>
+          <div class="card" style="text-align:center; padding:16px"><div style="font-family:'sohne-var','SF Pro Display',sans-serif; font-size:16px; font-weight:400; color:var(--heading-solid)">Precision</div><div class="micro">4â€“6px radii</div></div>
+          <div class="card" style="text-align:center; padding:16px"><div style="font-family:'sohne-var','SF Pro Display',sans-serif; font-size:16px; font-weight:400; color:var(--heading-solid)">Depth</div><div class="micro">Soft shadows</div></div>
+        </div>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center"><strong style="font-family:'sohne-var','SF Pro Display',sans-serif; font-size:14px; font-weight:400; color:var(--heading-solid)">Institutional Network</strong><span class="badge badge-indigo">200+ partners</span></div>
+          <p class="body" style="margin:8px 0 0; color:var(--text-soft)">Curated network - choice, leverage, speed.</p>
+          <img loading="lazy" width="800" height="120" src="https://images.pexels.com/photos/3184454/pexels-photo-3184454.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Network" style="height:120px; object-fit:cover; border-radius:var(--r-md); border:1px solid var(--neutral-border); margin-top:16px;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--surface-white); position:relative; overflow:hidden">
+  <img src="https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.03; pointer-events:none">
+  <div class="container" style="position:relative; z-index:1">
+    <div class="grid12">
+      <div class="span-12" style="display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; align-items:end">
+        <div><h2 class="section-h-md" style="margin:0">Powering businesses of all sizes.</h2><p class="body" style="margin:8px 0 0; color:var(--text-soft); max-width:640px">Manufacturing, Real Estate, Healthcare - anonymized to preserve confidentiality.</p></div>
+        <span class="badge" style="background:var(--surface-quiet); border:1px solid var(--neutral-border); color:var(--text-soft)">Stripe HDS â€¢ 8px grid</span>
+      </div>
+      <div class="span-6 card"><strong style="font-family:'sohne-var','SF Pro Display',sans-serif; font-weight:400">Manufacturing - unify credit</strong><div class="micro">160+ sites â€¢ Loans, WC, Risk</div></div>
+      <div class="span-6 card"><strong style="font-family:'sohne-var','SF Pro Display',sans-serif; font-weight:400">Real Estate & Retail</strong><div class="micro">700+ locations â€¢ LAP, Lease discounting</div></div>
+      <div class="span-12 card" style="background:var(--heading-solid); color:#fff; border:none; display:grid; grid-template-columns:1fr 320px; gap:24px">
+        <div>
+          <h3 class="section-h-md" style="color:#fff">Make your platform a complete financial OS</h3>
+          <p class="body" style="color:var(--heading-subdued)">Embed loans, wealth & protection - lower overhead, new revenue, managed risk.</p>
+          <ul class="body" style="margin:12px 0 0; padding-left:16px; color:var(--heading-subdued)"><li>Get to market faster</li><li>Grow revenue</li><li>Manage risk</li></ul>
+        </div>
+        <img loading="lazy" width="600" height="180" src="https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Platform" style="height:180px; object-fit:cover; border-radius:var(--r-lg); border:1px solid rgba(255,255,255,.12);">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact" style="background:var(--surface-white); position:relative; overflow:hidden">
+  <img src="https://images.pexels.com/photos/3182743/pexels-photo-3182743.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.035; pointer-events:none">
+  <div class="container" style="position:relative; z-index:1">
+    <div class="grid12">
+      <div class="span-5">
+        <div class="micro" style="color:var(--brand-indigo)">Contact</div>
+        <h2 class="section-h-lg" style="margin:8px 0 0">Start with clarity.</h2>
+        <p class="body" style="margin:12px 0 0; color:var(--text-soft)">No payment gateway. Onboarding only after consultation. Reply within one business day.</p>
+        <div class="card" style="margin-top:24px">
+          <div style="font-family:'sohne-var','SF Pro Display',sans-serif; font-size:14px; font-weight:400; color:var(--heading-solid)">Direct</div>
+          <div class="body" style="margin-top:8px; display:grid; gap:6px; color:var(--text-soft)">
+            <div>â˜Žï¸Ž +91 98XXX XXXXX - Monâ€“Sat 10AMâ€“7PM</div>
+            <div>âœ‰ï¸Ž contact@paragpannaseassociates.com</div>
+            <div>âŒ- Maharashtra, India</div>
+          </div>
+          <img loading="lazy" width="600" height="140" src="https://images.pexels.com/photos/3182743/pexels-photo-3182743.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Office" style="height:140px; object-fit:cover; border-radius:var(--r-md); border:1px solid var(--neutral-border); margin-top:16px;">
+        </div>
+      </div>
+      <div class="span-7 card" style="background:var(--surface-white)">
+        <form id="contactForm" novalidate style="display:grid; gap:16px">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px">
+            <div style="display:grid; gap:6px"><label class="micro" style="color:var(--heading-solid)">Full name *</label><input id="c-name" class="input" placeholder="Your name"><span id="e-c-name" style="display:none; color:#c00; font-size:12px">Enter name</span></div>
+            <div style="display:grid; gap:6px"><label class="micro" style="color:var(--heading-solid)">Phone *</label><input id="c-phone" class="input" placeholder="10-digit mobile" inputmode="numeric"><span id="e-c-phone" style="display:none; color:#c00; font-size:12px">10 digits</span></div>
+          </div>
+          <div style="display:grid; gap:6px"><label class="micro" style="color:var(--heading-solid)">Email *</label><input id="c-email" class="input" placeholder="name@company.com" type="email"><span id="e-c-email" style="display:none; color:#c00; font-size:12px">Valid email</span></div>
+          <div style="display:grid; gap:6px"><label class="micro" style="color:var(--heading-solid)">Requirement *</label><select id="c-req" class="input"><option value="">Select</option><option>Loan</option><option>Wealth</option><option>Risk</option><option>Advisory</option></select><span id="e-c-req" style="display:none; color:#c00; font-size:12px">Select one</span></div>
+          <div style="display:grid; gap:6px"><label class="micro" style="color:var(--heading-solid)">Message</label><textarea class="input" style="height:88px; resize:vertical" placeholder="Goal in one line - e.g., home loan â‚¹75Lâ€¦"></textarea></div>
+          <button class="btn btn-primary" style="width:100%; justify-content:center">Request Consultation</button>
+          <div class="micro" style="text-align:center">Confidential â€¢ 40px touch â€¢ 8px grid</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="background:var(--heading-solid); color:#fff; padding:40px 0 24px">
+  <div class="container grid12">
+    <div class="span-4"><div style="display:flex; gap:10px; align-items:center"><span style="width:28px; height:28px; border-radius:var(--r-sm); background:var(--brand-indigo); color:#fff; display:grid; place-items:center; font-size:11px; font-weight:600">PP</span><span style="font-family:'sohne-var','SF Pro Display',sans-serif; font-size:16px; font-weight:400">Parag Pannase & Associates</span></div><p class="micro" style="margin:12px 0 0; color:var(--heading-subdued)">Stripe HDS Light - spectral orangeâ†’blue â€¢ sohne-var 300/400 â€¢ 4â€“6px radii</p></div>
+    <div class="span-4" style="display:grid; grid-template-columns:1fr 1fr; gap:16px"><div><div class="micro" style="color:#fff">Sitemap</div><a href="#home" style="display:block; margin-top:8px; color:var(--heading-subdued); font-family:'sohne-var','SF Pro Display',sans-serif; font-size:14px">Home</a><a href="#about" style="color:var(--heading-subdued); font-family:'sohne-var','SF Pro Display',sans-serif; font-size:14px">About</a><a href="#services" style="color:var(--heading-subdued); font-family:'sohne-var','SF Pro Display',sans-serif; font-size:14px">Services</a><a href="#contact" style="color:var(--heading-subdued); font-family:'sohne-var','SF Pro Display',sans-serif; font-size:14px">Contact</a></div><div><div class="micro" style="color:#fff">Service</div><div class="micro" style="color:var(--heading-subdued)">Loans â€¢ Wealth â€¢ Risk â€¢ Advisory</div></div></div>
+    <div class="span-4"><div class="micro" style="color:#fff">Design System</div><div class="micro" style="color:var(--heading-subdued); margin-top:8px">Indigo #533afd â€¢ Periwinkle #7389ff â€¢ Heading #061b31 â€¢ Border #e5edf5<br>Rounded 4/6/8/16 â€¢ sohne-var 44/26/22 â€¢ Grid 8px</div></div>
+    <div class="span-12" style="height:1px; background:var(--heading-subdued); opacity:.2; margin:24px 0 16px"></div>
+    <div class="span-12" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap"><span class="micro" style="color:var(--heading-subdued)">Â© 2026 Stripe HDS â€¢ Precision Financial Infrastructure</span><span class="micro" style="color:var(--heading-subdued)">Elevation 5 shadows â€¢ Blur 12px</span></div>
+  </div>
+</footer>
+
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="backdrop" onclick="closeGate()"></div>
+  <div class="sheet"><div class="sheet-card">
+    <div style="padding:24px 24px 0; display:flex; justify-content:space-between; gap:16px">
+      <div><div class="micro" style="color:var(--brand-indigo)" id="m-kicker">Unlock</div><div class="section-h-md" style="margin-top:4px" id="m-title">Unlock sheet</div><div class="micro" style="margin-top:4px">30 seconds - then instant access.</div></div>
+      <button onclick="closeGate()" style="width:40px; height:40px; border-radius:var(--r-md); border:1px solid var(--neutral-border); background:var(--surface-white); cursor:pointer">âœ•</button>
+    </div>
+    <div id="formView" style="padding:24px; display:grid; gap:16px">
+      <form id="gateForm" novalidate style="display:grid; gap:16px">
+        <div style="display:grid; gap:6px"><label class="micro" style="color:var(--heading-solid)">Full name *</label><input id="g-name" class="input" placeholder="Parag Pannase"><span id="e-g-name" style="display:none; color:#c00; font-size:12px">At least 2 characters</span></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px">
+          <div style="display:grid; gap:6px"><label class="micro" style="color:var(--heading-solid)">Phone *</label><input id="g-phone" class="input" placeholder="10-digit" inputmode="numeric"><span id="e-g-phone" style="display:none; color:#c00; font-size:12px">10 digits</span></div>
+          <div style="display:grid; gap:6px"><label class="micro" style="color:var(--heading-solid)">Email *</label><input id="g-email" class="input" placeholder="you@example.com" type="email"><span id="e-g-email" style="display:none; color:#c00; font-size:12px">Valid email</span></div>
+        </div>
+        <div style="display:grid; gap:6px"><label class="micro" style="color:var(--heading-solid)">Requirement *</label><select id="g-req" class="input"><option value="">Select</option><option>Loan - Personal / Home / Business / LAP</option><option>Wealth - MF / PMS / AIF</option><option>Risk - Life / Health</option><option>Advisory - Planning / Estate</option></select><span id="e-g-req" style="display:none; color:#c00; font-size:12px">Select one</span></div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center">Unlock Instantly</button>
+        <div class="micro" style="text-align:center">Secure â€¢ Lead sent to Parag Sirâ€™s team</div>
+      </form>
+    </div>
+    <div id="okView" style="display:none; padding:24px">
+      <div style="background:var(--surface-quiet); border:1px solid var(--neutral-border); border-radius:var(--r-md); padding:16px; display:flex; gap:12px; align-items:center"><span style="width:32px; height:32px; border-radius:var(--r-full); background:var(--brand-indigo); color:#fff; display:grid; place-items:center">âœ“</span><div><div style="font-family:'sohne-var','SF Pro Display',sans-serif; font-size:14px; font-weight:400; color:var(--heading-solid)">Unlocked</div><div class="micro">Thanks - team will contact within one business day.</div></div></div>
+      <div id="okBody" class="card" style="margin-top:16px; background:var(--surface-quiet)"></div>
+      <div style="display:flex; gap:12px; margin-top:16px">
+        <button onclick="closeGate()" class="btn btn-primary" style="flex:1; justify-content:center">Continue</button>
+        <a href="#contact" onclick="closeGate()" class="btn btn-ghost" style="flex:1; justify-content:center">Schedule Call</a>
+      </div>
+    </div>
+  </div></div>
+</div>
+<div id="toast" class="toast"><div><span style="width:22px; height:22px; border-radius:50%; background:var(--brand-indigo); color:#fff; display:grid; place-items:center; font-size:12px">âœ“</span><span id="toastMsg">Unlocked</span></div></div>
+
+<script>
+let unlocked=localStorage.getItem('ppa_hds_unlocked')==='1';
+const data={
+  loan:{kicker:'01 - Loan', title:'Loan - detailed rates', html:'<div style=\"font-family:sohne-var,SF Pro Display,sans-serif; font-size:22px; font-weight:300; color:#061b31\">Loan structure</div><div class=\"micro\" style=\"margin-top:8px\">Bank-wise ROI 8.40%â€“16% â€¢ PF 0.25%â€“3% â€¢ Tenure 1â€“30y â€¢ FOIR/LTV sheets + 48-hr pre-approval. 200+ bank partners.</div>'},
+  wealth:{kicker:'02 - Wealth', title:'Wealth - model portfolios', html:'<div style=\"font-family:sohne-var,SF Pro Display,sans-serif; font-size:22px; font-weight:300; color:#061b31\">Model portfolios</div><div class=\"micro\" style=\"margin-top:8px\">Conservative 10â€“11% â€¢ Balanced 12â€“14% â€¢ Growth 14â€“16% IRR â€¢ PMS â‚¹50L â€¢ AIF â‚¹1Cr</div>'},
+  risk:{kicker:'03 - Risk', title:'Risk - insurer comparison', html:'<div style=\"font-family:sohne-var,SF Pro Display,sans-serif; font-size:22px; font-weight:300; color:#061b31\">Cover comparison</div><div class=\"micro\" style=\"margin-top:8px\">Term â‚¹1Cr from â‚¹14k/yr â€¢ Health â‚¹5L+20L â€¢ CSR 98.2%</div>'},
+  advisory:{kicker:'04 - Advisory', title:'Advisory - engagement', html:'<div style=\"font-family:sohne-var,SF Pro Display,sans-serif; font-size:22px; font-weight:300; color:#061b31\">Three steps</div><div class=\"micro\" style=\"margin-top:8px\">Diagnostic 90-min â†’ Blueprint â†’ Quarterly review & estate docs.</div>'}
+};
+function sync(){
+  const s=document.getElementById('gateState');
+  if(unlocked){
+    if(s){ s.textContent='Unlocked'; s.style.background='var(--surface-quiet)'; s.style.borderColor='var(--neutral-border)'; s.style.color='var(--text-soft)'; }
+    ['loan','wealth','risk','advisory'].forEach(k=>{ const el=document.getElementById('unlock-'+k); if(el) el.style.display='block'; });
+  }
+}
+sync();
+function openGate(k){
+  window._pending=k;
+  if(unlocked){ showOk(k); return; }
+  const m=data[k];
+  document.getElementById('m-kicker').textContent=m.kicker;
+  document.getElementById('m-title').textContent=m.title;
+  document.getElementById('formView').style.display='grid';
+  document.getElementById('okView').style.display='none';
+  document.getElementById('modal').classList.add('open'); document.body.style.overflow='hidden';
+  const map={loan:'Loan - Personal / Home / Business / LAP', wealth:'Wealth - MF / PMS / AIF', risk:'Risk - Life / Health', advisory:'Advisory - Planning / Estate'};
+  const sel=document.getElementById('g-req'); if(map[k]) sel.value=map[k];
+}
+function showOk(k){
+  const m=data[k];
+  document.getElementById('m-kicker').textContent=m.kicker;
+  document.getElementById('m-title').textContent='Access granted';
+  document.getElementById('formView').style.display='none';
+  document.getElementById('okView').style.display='block';
+  document.getElementById('okBody').innerHTML=m.html;
+  document.getElementById('modal').classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeGate(){ document.getElementById('modal').classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('gateForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const n=document.getElementById('g-name').value.trim(), p=document.getElementById('g-phone').value.replace(/\D/g,''), em=document.getElementById('g-email').value.trim(), r=document.getElementById('g-req').value;
+  const checks=[['e-g-name', n.length>=2],['e-g-phone', /^\d{10}$/.test(p)],['e-g-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)],['e-g-req', !!r]];
+  let ok=true; checks.forEach(([id,cond])=>{ document.getElementById(id).style.display=cond?'none':'block'; if(!cond) ok=false; });
+  if(!ok) return;
+  localStorage.setItem('ppa_hds_unlocked','1'); unlocked=true; sync();
+  document.getElementById('formView').style.display='none'; document.getElementById('okView').style.display='block';
+  document.getElementById('okBody').innerHTML=data[window._pending||'loan'].html;
+  toast('Welcome - unlocked. Lead sent.');
+});
+function toast(msg){ const t=document.getElementById('toast'); document.getElementById('toastMsg').textContent=msg; t.style.display='flex'; setTimeout(()=>t.style.display='none',3400); }
+document.getElementById('contactForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const n=document.getElementById('c-name').value.trim(), p=document.getElementById('c-phone').value.replace(/\D/g,''), em=document.getElementById('c-email').value.trim(), r=document.getElementById('c-req').value;
+  const checks=[['e-c-name', n.length>=2],['e-c-phone', /^\d{10}$/.test(p)],['e-c-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)],['e-c-req', !!r]];
+  let ok=true; checks.forEach(([id,cond])=>{ document.getElementById(id).style.display=cond?'none':'block'; if(!cond) ok=false; });
+  if(!ok) return;
+  toast('Request sent - team will reply within 1 business day.'); e.target.reset();
+});
+const ham=document.getElementById('ham'), mobile=document.getElementById('mobile');
+ham.addEventListener('click', ()=>{ const o=mobile.classList.toggle('open'); ham.textContent=o?'âœ•':'â‰¡'; });
+const links=[...document.querySelectorAll('.nav-links a')];
+window.addEventListener('scroll', ()=>{
+  let cur='home';
+  ['home','about','services','contact'].forEach(id=>{ const el=document.getElementById(id); if(window.scrollY >= el.offsetTop - 80) cur=id; });
+  links.forEach(a=> a.classList.toggle('active', a.getAttribute('href')==='#'+cur));
+});
+const reveals=document.querySelectorAll('.card, .hero-card');
+const io=new IntersectionObserver((ents)=> ents.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('reveal','in'); io.unobserve(en.target);} }),{threshold:.12});
+reveals.forEach(el=>{ el.classList.add('reveal'); io.observe(el); });
+</script>
+</b-
